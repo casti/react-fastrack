@@ -8,10 +8,24 @@
   ],
   "scripts": {
     "dev": "npm run dev:web",
+    "dev:all": "concurrently -n web,api -c blue,green \"npm run dev:web\" \"npm run dev:api\"",
     "dev:web": "npm run dev -w web",
     "dev:api": "npm run dev -w api",
+    "dev:web:dev": "npm run dev:development -w web",
+    "dev:web:prod": "npm run dev:production -w web",
+    "dev:api:dev": "npm run dev:development -w api",
+    "dev:api:prod": "npm run dev:production -w api",
+    "dev:all:dev": "concurrently -n web,api -c blue,green \"npm run dev:web:dev\" \"npm run dev:api:dev\"",
+    "dev:all:prod": "concurrently -n web,api -c blue,green \"npm run dev:web:prod\" \"npm run dev:api:prod\"",
     "build": "npm run build -w web && npm run build -w api",
+    "build:dev": "npm run build:development -w web && npm run build -w api",
+    "build:prod": "npm run build:production -w web && npm run build -w api",
+    "start:api:dev": "npm run start:development -w api",
+    "start:api:prod": "npm run start:production -w api",
     "lint": "npm run lint -w web",
     "typecheck": "npm run typecheck -w web && npm run typecheck -w api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
   }
 }
